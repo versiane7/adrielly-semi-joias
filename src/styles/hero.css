@@ -1,0 +1,384 @@
+/* ─────────────────────────────────────────────────────────────
+   Hero — layout da referência (image.png): joia em tela cheia à
+   direita, título serifado à esquerda, 01–04 na lateral e o botão
+   circular "nossa história" no canto.
+   A moldura .hero__media não tem overflow cortado no hero: ela desce
+   pela página até a peça em destaque (ver Hero.tsx).
+   ───────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  color: var(--ivory);
+  background: var(--ink);
+}
+
+.hero__media {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+
+.hero__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--ink);
+  /* Safari: border-radius + overflow com filhos transformados */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  isolation: isolate;
+}
+
+.hero__par {
+  position: absolute;
+  inset: -3%;
+}
+
+.hero__shots {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.hero__shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+  transform-origin: 50% 50%;
+  user-select: none;
+}
+
+/* escurece à esquerda (texto) e funde o pé na seção de baixo */
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(90deg, rgba(10, 9, 8, 0.94) 0%, rgba(10, 9, 8, 0.72) 30%, rgba(10, 9, 8, 0.12) 62%, transparent 80%),
+    linear-gradient(0deg, var(--ink) 0%, rgba(10, 9, 8, 0) 26%),
+    linear-gradient(180deg, rgba(10, 9, 8, 0.6) 0%, rgba(10, 9, 8, 0) 22%);
+  pointer-events: none;
+}
+
+/* aro de luz que aparece quando a moldura vira círculo */
+.hero__halo {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  border: 1px solid rgba(231, 194, 168, 0.4);
+  box-shadow: 0 0 90px 10px rgba(200, 149, 122, 0.22), inset 0 0 40px rgba(200, 149, 122, 0.15);
+  opacity: 0;
+}
+
+.hero__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: pan-y;
+}
+
+/* ── texto ── */
+.hero__copy {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  pointer-events: none;
+}
+
+.hero__copy > * {
+  pointer-events: auto;
+}
+
+/* desktop: o bloco sobe um pouco para o 01–04 caber embaixo, como na referência */
+@media (min-width: 901px) {
+  .hero__copy {
+    padding-top: calc(var(--header-h) + 30px);
+    padding-bottom: clamp(96px, 14vh, 170px);
+  }
+}
+
+.hero__text {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 20px;
+  max-width: 600px;
+  padding-top: 0;
+}
+
+.hero__eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.hero__title {
+  display: grid;
+  font-weight: 300;
+  font-size: clamp(46px, 6.2vw, 100px);
+  line-height: 0.98;
+  letter-spacing: 0.07em;
+}
+
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.hero__line > span {
+  display: inline-block;
+}
+
+.hero__sub {
+  max-width: 40ch;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: rgba(246, 240, 234, 0.74);
+}
+
+.hero__cta {
+  grid-area: 2 / 1;
+  margin-top: 34px;
+}
+
+/* ── 01 ——→ 02 03 04 ── */
+.hero__pager {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  bottom: clamp(36px, 9vh, 96px);
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+}
+
+.hero__progress {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgba(231, 194, 168, 0.18);
+}
+.hero__progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--rose);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+.hero__dot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 28px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+  transition: color 0.5s var(--ease-apple);
+}
+.hero__dot i {
+  position: relative;
+  width: 56px;
+  height: 1px;
+  background: var(--rose);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.8s var(--ease-apple);
+}
+.hero__dot i::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--rose);
+  border-right: 1px solid var(--rose);
+  transform: rotate(45deg);
+}
+.hero__dot.is-active {
+  color: var(--ivory);
+}
+.hero__dot.is-active i {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .hero__dot:hover {
+    color: var(--rose-hi);
+  }
+}
+
+/* ── botão circular "nossa história" ── */
+.hero__story {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: clamp(40px, 10vh, 104px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+@media (hover: hover) {
+  .hero__story:hover .icon-btn {
+    background: var(--rose);
+    color: var(--ink);
+  }
+}
+
+.hero__hint {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 22px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.hero__hint i {
+  position: relative;
+  width: 1px;
+  height: 38px;
+  overflow: hidden;
+  background: rgba(231, 194, 168, 0.15);
+}
+.hero__hint i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rose);
+  animation: hint 2.2s var(--ease-apple) infinite;
+}
+@keyframes hint {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* sem movimento: a imagem não viaja, a peça em destaque usa a própria foto */
+.no-travel .hero__media {
+  position: absolute;
+}
+
+/* ── celular: foto no alto, texto no pé ── */
+@media (max-width: 900px) {
+  .hero {
+    min-height: 560px;
+  }
+  .hero__shot img {
+    object-position: var(--pos-m, 50% 50%);
+  }
+  .hero__veil {
+    background:
+      linear-gradient(0deg, var(--ink) 4%, rgba(10, 9, 8, 0.82) 34%, rgba(10, 9, 8, 0.15) 64%, rgba(10, 9, 8, 0) 76%),
+      linear-gradient(180deg, rgba(10, 9, 8, 0.7) 0%, rgba(10, 9, 8, 0) 24%);
+  }
+  .hero__copy {
+    align-content: end;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .hero__text {
+    gap: 14px;
+    padding-top: 0;
+  }
+  .hero__eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.36em;
+  }
+  .hero__title {
+    font-size: clamp(40px, 11.6vw, 64px);
+    letter-spacing: 0.05em;
+  }
+  .hero__sub {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .hero__cta {
+    margin-top: 22px;
+  }
+  .hero__cta .btn {
+    height: 50px;
+  }
+  /* 01 02 03 04 em linha, no pé */
+  .hero__pager {
+    left: auto;
+    right: var(--gutter);
+    bottom: calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 14px;
+    padding: 0;
+  }
+  .hero__progress {
+    display: none;
+  }
+  .hero__dot {
+    gap: 0;
+    font-size: 15px;
+  }
+  .hero__dot i {
+    display: none;
+  }
+  .hero__dot.is-active span {
+    border-bottom: 1px solid var(--rose);
+  }
+  .hero__story,
+  .hero__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__sub {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 901px) {
+  .hero__title {
+    font-size: clamp(42px, 5.4vw, 84px);
+  }
+  .hero__pager {
+    display: none;
+  }
+}
+
+.hero__dim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}

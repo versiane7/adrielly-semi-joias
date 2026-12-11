@@ -1,0 +1,228 @@
+/* ── Ateliê: trilho arrastável ─────────────────────────────── */
+.at {
+  position: relative;
+  padding: clamp(80px, 12vh, 140px) 0 clamp(70px, 10vh, 120px);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--ink), var(--onyx) 40%, var(--ink));
+}
+
+.at__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.at__head .section-title {
+  margin-top: 16px;
+  max-width: 13ch;
+}
+
+.at__meta {
+  display: grid;
+  justify-items: end;
+  gap: 18px;
+}
+
+.at__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.at__hint svg {
+  color: var(--rose);
+  animation: nudge 2.4s var(--ease-apple) infinite;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.at__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.at__count {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--muted-2);
+}
+.at__count b {
+  font-weight: 400;
+  color: var(--ivory);
+}
+
+.at__bar {
+  position: relative;
+  width: 120px;
+  height: 1px;
+  background: rgba(231, 194, 168, 0.18);
+}
+.at__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--rose);
+  transform-origin: 0 50%;
+  transform: scaleX(0.08);
+}
+
+.at__nav .icon-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.at__viewport {
+  position: relative;
+  padding: 0 var(--gutter);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.at__track {
+  display: flex;
+  gap: clamp(14px, 1.8vw, 28px);
+  width: max-content;
+  will-change: transform;
+}
+
+.at__frame {
+  --h: clamp(340px, 62vh, 600px);
+  flex: none;
+  height: var(--h);
+  aspect-ratio: var(--ar);
+  transform-origin: 50% 100%;
+}
+
+.at__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+  text-align: left;
+}
+
+.at__img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--onyx-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.at__img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 9, 8, 0.65) 0%, rgba(10, 9, 8, 0) 38%);
+  pointer-events: none;
+}
+.at__img img {
+  position: absolute;
+  inset: 0 -6%;
+  width: 112%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease-apple);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .at:not(.is-dragging) .at__btn:hover img {
+    scale: 1.06;
+  }
+}
+
+/* legenda em vidro sobre a foto */
+.at__cap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 2px;
+  background: linear-gradient(160deg, rgba(20, 17, 16, 0.55), rgba(20, 17, 16, 0.3));
+}
+.at__cap > span:last-child {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.at__cap b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.at__cap small {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.at__num {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--rose);
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+}
+
+.at.is-dragging .at__frame {
+  cursor: grabbing;
+}
+
+@media (max-width: 900px) {
+  .at__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .at__meta {
+    justify-items: start;
+    width: 100%;
+  }
+  .at__nav {
+    width: 100%;
+  }
+  .at__bar {
+    flex: 1;
+  }
+  .at__frame {
+    --h: clamp(300px, 92vw, 460px);
+  }
+  .at__cap {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .at__cap b {
+    font-size: 17px;
+  }
+  .at__num {
+    padding-right: 10px;
+  }
+}
